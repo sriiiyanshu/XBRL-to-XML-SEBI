@@ -11,7 +11,7 @@ DB_CONFIG = {
 }
 
 # UPDATE THIS TO YOUR FILE NAME
-INPUT_XML_PATH = "PCJ-BRSR.xml"
+INPUT_XML_PATH = "Azad-XML.xml"
 
 def connect_db():
     return psycopg2.connect(**DB_CONFIG)
