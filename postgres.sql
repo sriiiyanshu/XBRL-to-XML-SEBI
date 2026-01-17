@@ -53,4 +53,4 @@ GRANT USAGE, SELECT ON SEQUENCE brsr_data_id_seq TO developer;
 GRANT ALL PRIVILEGES ON TABLE taxonomy_map TO developer;
 
 
-ALTER TABLE brsr_data OWNER TO sriyanshuazad;
+ALTER TABLE brsr_data OWNER TO developer;
