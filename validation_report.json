@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "summary": "Errors: 1, Warnings: 0, Info: 0",
+  "errors": [
+    {
+      "severity": "ERROR",
+      "category": "DATA_TYPE",
+      "tag_name": "in-capmkt:DateOfStartOfFinancialYear",
+      "message": "Date format YYYY-MM-DD expected, got '2024/04/01'",
+      "row_id": 21629,
+      "context": "DCYMain"
+    }
+  ],
+  "warnings": [],
+  "info": []
+}

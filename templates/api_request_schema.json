@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sebi.gov.in/brsr/api/v1/request-schema",
+  "title": "BRSR XBRL API Request Schema",
+  "description": "Schema for API requests to generate BRSR XBRL documents",
+  "type": "object",
+  "required": ["entity", "reporting_period", "facts"],
+
+  "properties": {
+    "entity": {
+      "type": "object",
+      "description": "Company identification",
+      "required": ["cin", "name"],
+      "properties": {
+        "cin": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$",
+          "description": "Corporate Identity Number (21 characters)"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Legal name of the company"
+        }
+      }
+    },
+
+    "reporting_period": {
+      "type": "object",
+      "description": "Financial year dates",
+      "required": ["current_year"],
+      "properties": {
+        "current_year": {
+          "$ref": "#/definitions/period"
+        },
+        "previous_year": {
+          "$ref": "#/definitions/period"
+        }
+      }
+    },
+
+    "facts": {
+      "type": "array",
+      "description": "Array of BRSR fact values",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/fact"
+      }
+    },
+
+    "options": {
+      "type": "object",
+      "description": "Generation options",
+      "properties": {
+        "validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run validation before generation"
+        },
+        "format": {
+          "type": "string",
+          "enum": ["single_line", "pretty"],
+          "default": "single_line",
+          "description": "Output format"
+        },
+        "include_comments": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include XML comments"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["section_a", "section_b", "principle_1", "principle_2", "principle_3", "principle_4", "principle_5", "principle_6", "principle_7", "principle_8", "principle_9", "full"]
+          },
+          "description": "Generate only specific sections"
+        }
+      }
+    }
+  },
+
+  "definitions": {
+    "period": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date",
+          "description": "Period start date (YYYY-MM-DD)"
+        },
+        "end": {
+          "type": "string",
+          "format": "date",
+          "description": "Period end date (YYYY-MM-DD)"
+        }
+      }
+    },
+
+    "fact": {
+      "type": "object",
+      "required": ["tag", "value", "period"],
+      "properties": {
+        "tag": {
+          "type": "string",
+          "description": "XBRL tag name (without namespace prefix)",
+          "examples": ["CorporateIdentityNumber", "NameOfTheCompany", "PaidUpCapital"]
+        },
+        "value": {
+          "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }, { "type": "null" }],
+          "description": "Fact value"
+        },
+        "period": {
+          "type": "string",
+          "enum": ["CY", "PY", "CY_INSTANT", "PY_INSTANT"],
+          "description": "CY=Current Year Duration, PY=Previous Year Duration, CY_INSTANT=Current Year End, PY_INSTANT=Previous Year End"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["INR", "pure", "Tonne", "Kiloliters", "Gigajoule", "MtCO2e", "KilolitersPerINR", "TonnePerINR", "GigajoulePerINR", "MtCO2ePerINR", "mgPerNm3"],
+          "description": "Unit of measurement (required for numeric facts)"
+        },
+        "decimals": {
+          "oneOf": [{ "type": "integer" }, { "type": "string", "enum": ["INF"] }],
+          "description": "Decimal precision (0 for currency, INF for ratios)"
+        },
+        "dimension": {
+          "$ref": "#/definitions/dimension"
+        }
+      }
+    },
+
+    "dimension": {
+      "type": "object",
+      "description": "Dimensional qualifier for the fact",
+      "required": ["axis", "member"],
+      "properties": {
+        "axis": {
+          "type": "string",
+          "description": "Dimension axis name",
+          "examples": ["StakeholderGroupAxis", "TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis"]
+        },
+        "member": {
+          "type": "string",
+          "description": "Dimension member value",
+          "examples": ["CommunitiesMember", "PlasticsIncludingPackagingMember", "EWasteMember"]
+        }
+      }
+    }
+  }
+}

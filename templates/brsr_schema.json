@@ -1,0 +1,363 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sebi.gov.in/brsr/schema/v1.0.0",
+  "title": "BRSR XBRL Input Schema",
+  "description": "JSON Schema for validating BRSR XBRL input data",
+  "type": "object",
+  "required": ["metadata", "section_a_general_disclosures"],
+
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "description": "Entity and reporting period metadata",
+      "required": ["entity_cin", "entity_name", "financial_year"],
+      "properties": {
+        "entity_cin": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$",
+          "description": "Corporate Identity Number (CIN) - 21 character alphanumeric"
+        },
+        "entity_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Legal name of the company"
+        },
+        "financial_year": {
+          "type": "object",
+          "required": ["start_date", "end_date"],
+          "properties": {
+            "start_date": {
+              "type": "string",
+              "format": "date",
+              "description": "FY start date (YYYY-MM-DD)"
+            },
+            "end_date": {
+              "type": "string",
+              "format": "date",
+              "description": "FY end date (YYYY-MM-DD)"
+            }
+          }
+        },
+        "previous_year": {
+          "type": "object",
+          "properties": {
+            "start_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "end_date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      }
+    },
+
+    "section_a_general_disclosures": {
+      "type": "object",
+      "description": "Section A: General Disclosures about the company",
+      "required": ["company_details", "employees"],
+      "properties": {
+        "company_details": {
+          "type": "object",
+          "required": ["corporate_identity_number", "name_of_company", "date_of_incorporation"],
+          "properties": {
+            "corporate_identity_number": {
+              "type": "string",
+              "pattern": "^[A-Z][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$"
+            },
+            "name_of_company": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date_of_incorporation": {
+              "type": "string",
+              "format": "date"
+            },
+            "registered_office_address": {
+              "type": "string"
+            },
+            "corporate_office_address": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "telephone": {
+              "type": "string"
+            },
+            "website": {
+              "type": "string"
+            },
+            "reporting_boundary": {
+              "type": "string",
+              "enum": ["Standalone", "Consolidated", "Both"]
+            }
+          }
+        },
+
+        "stock_exchange_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "stock_code"],
+            "properties": {
+              "name": { "type": "string" },
+              "stock_code": { "type": "string" }
+            }
+          }
+        },
+
+        "paid_up_capital": {
+          "type": "number",
+          "minimum": 0
+        },
+
+        "employees": {
+          "type": "object",
+          "properties": {
+            "current_year": { "$ref": "#/definitions/employeeData" },
+            "previous_year": { "$ref": "#/definitions/employeeData" },
+            "differently_abled": {
+              "type": "object",
+              "properties": {
+                "current_year": { "$ref": "#/definitions/employeeData" },
+                "previous_year": { "$ref": "#/definitions/employeeData" }
+              }
+            }
+          }
+        },
+
+        "participation_of_women": {
+          "type": "object",
+          "properties": {
+            "board_of_directors": { "$ref": "#/definitions/genderRatio" },
+            "key_management_personnel": { "$ref": "#/definitions/genderRatio" }
+          }
+        },
+
+        "csr_details": {
+          "type": "object",
+          "properties": {
+            "csr_applicable": { "type": "boolean" },
+            "turnover": { "type": "number", "minimum": 0 },
+            "net_worth": { "type": "number" }
+          }
+        }
+      }
+    },
+
+    "section_b_management_disclosures": {
+      "type": "object",
+      "description": "Section B: Management and Process Disclosures",
+      "properties": {
+        "policy_coverage": {
+          "type": "object",
+          "properties": {
+            "policy_covers_principles": {
+              "type": "object",
+              "properties": {
+                "P1": { "type": "boolean" },
+                "P2": { "type": "boolean" },
+                "P3": { "type": "boolean" },
+                "P4": { "type": "boolean" },
+                "P5": { "type": "boolean" },
+                "P6": { "type": "boolean" },
+                "P7": { "type": "boolean" },
+                "P8": { "type": "boolean" },
+                "P9": { "type": "boolean" }
+              }
+            },
+            "policy_approved_by_board": { "type": "boolean" },
+            "web_link": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+
+    "principle_1_ethics": {
+      "type": "object",
+      "description": "Principle 1: Ethics, Transparency and Accountability",
+      "properties": {
+        "training_programs": {
+          "type": "object",
+          "properties": {
+            "total_programs_held": { "type": "integer", "minimum": 0 },
+            "topics_covered": { "type": "string" },
+            "coverage_percentage": {
+              "type": "object",
+              "properties": {
+                "board_of_directors": { "$ref": "#/definitions/percentage" },
+                "key_management_personnel": { "$ref": "#/definitions/percentage" },
+                "employees": { "$ref": "#/definitions/percentage" },
+                "workers": { "$ref": "#/definitions/percentage" }
+              }
+            }
+          }
+        },
+        "fines_penalties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ngrbc_principle": { "type": "string" },
+              "regulatory_agency": { "type": "string" },
+              "amount": { "type": "number", "minimum": 0 },
+              "brief_of_case": { "type": "string" },
+              "corrective_action": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "principle_2_sustainable_products": {
+      "type": "object",
+      "description": "Principle 2: Sustainable and Safe Products/Services"
+    },
+
+    "principle_3_employee_wellbeing": {
+      "type": "object",
+      "description": "Principle 3: Employee Wellbeing"
+    },
+
+    "principle_4_stakeholder_engagement": {
+      "type": "object",
+      "description": "Principle 4: Stakeholder Engagement"
+    },
+
+    "principle_5_human_rights": {
+      "type": "object",
+      "description": "Principle 5: Human Rights"
+    },
+
+    "principle_6_environment": {
+      "type": "object",
+      "description": "Principle 6: Environmental Protection",
+      "properties": {
+        "energy": {
+          "type": "object",
+          "properties": {
+            "applicable": { "type": "boolean" },
+            "current_year": { "$ref": "#/definitions/energyData" },
+            "previous_year": { "$ref": "#/definitions/energyData" }
+          }
+        },
+        "water": {
+          "type": "object",
+          "properties": {
+            "current_year": { "$ref": "#/definitions/waterData" },
+            "previous_year": { "$ref": "#/definitions/waterData" }
+          }
+        },
+        "waste_management": {
+          "type": "object"
+        }
+      }
+    },
+
+    "principle_7_public_policy": {
+      "type": "object",
+      "description": "Principle 7: Public Policy Advocacy"
+    },
+
+    "principle_8_inclusive_growth": {
+      "type": "object",
+      "description": "Principle 8: Inclusive Growth"
+    },
+
+    "principle_9_consumer_interest": {
+      "type": "object",
+      "description": "Principle 9: Consumer Interest"
+    }
+  },
+
+  "definitions": {
+    "percentage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+
+    "genderCount": {
+      "type": "object",
+      "required": ["male", "female", "total"],
+      "properties": {
+        "male": { "type": "integer", "minimum": 0 },
+        "female": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 }
+      }
+    },
+
+    "genderRatio": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "female": { "type": "integer", "minimum": 0 },
+        "percentage": { "$ref": "#/definitions/percentage" }
+      }
+    },
+
+    "employeeData": {
+      "type": "object",
+      "properties": {
+        "permanent_employees": { "$ref": "#/definitions/genderCount" },
+        "other_than_permanent_employees": { "$ref": "#/definitions/genderCount" },
+        "permanent_workers": { "$ref": "#/definitions/genderCount" },
+        "other_than_permanent_workers": { "$ref": "#/definitions/genderCount" }
+      }
+    },
+
+    "energyData": {
+      "type": "object",
+      "properties": {
+        "total_electricity_renewable": { "type": "number", "minimum": 0 },
+        "total_fuel_renewable": { "type": "number", "minimum": 0 },
+        "energy_from_other_renewable": { "type": "number", "minimum": 0 },
+        "total_renewable": { "type": "number", "minimum": 0 },
+        "total_electricity_non_renewable": { "type": "number", "minimum": 0 },
+        "total_fuel_non_renewable": { "type": "number", "minimum": 0 },
+        "energy_from_other_non_renewable": { "type": "number", "minimum": 0 },
+        "total_non_renewable": { "type": "number", "minimum": 0 },
+        "total_energy": { "type": "number", "minimum": 0 },
+        "energy_intensity_per_revenue": { "type": "number", "minimum": 0 }
+      }
+    },
+
+    "waterData": {
+      "type": "object",
+      "properties": {
+        "withdrawal": {
+          "type": "object",
+          "properties": {
+            "surface_water": { "type": "number", "minimum": 0 },
+            "groundwater": { "type": "number", "minimum": 0 },
+            "third_party_water": { "type": "number", "minimum": 0 },
+            "seawater": { "type": "number", "minimum": 0 },
+            "others": { "type": "number", "minimum": 0 },
+            "total": { "type": "number", "minimum": 0 }
+          }
+        },
+        "consumption": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "number", "minimum": 0 },
+            "intensity_per_revenue": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+
+    "complaintData": {
+      "type": "object",
+      "properties": {
+        "received": { "type": "integer", "minimum": 0 },
+        "pending_start": { "type": "integer", "minimum": 0 },
+        "resolved": { "type": "integer", "minimum": 0 },
+        "pending_end": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

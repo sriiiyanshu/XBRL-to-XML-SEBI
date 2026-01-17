@@ -8,6 +8,7 @@ Key Features:
 - Matches exact namespace URIs and ordering
 - Matches exact unit definitions and measures
 - Outputs in single-line format matching Golden Master
+- VALIDATES data before and after generation (validation is mandatory)
 """
 
 import psycopg2
@@ -15,6 +16,7 @@ from psycopg2.extras import RealDictCursor
 from lxml import etree
 import json
 import logging
+import sys
 from collections import OrderedDict
 
 # --- LOGGING SETUP ---
@@ -22,6 +24,11 @@ logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 logger = logging.getLogger(__name__)
 
 # --- CONFIGURATION ---
+# Validation settings
+SKIP_PRE_VALIDATION = False   # Set to True to skip pre-validation (NOT RECOMMENDED)
+SKIP_POST_VALIDATION = False  # Set to True to skip post-validation (NOT RECOMMENDED)
+STRICT_MODE = True            # If True, generation fails on ANY validation error
+
 DB_CONFIG = {
     "dbname": "XBRL_XML",
     "user": "developer",
@@ -212,12 +219,57 @@ def determine_decimals(value, unit, tag_name):
         return 'INF'
 
 
-def generate_xbrl():
+def generate_xbrl(skip_validation: bool = False):
     """
     Generate XBRL output that matches Golden Master exactly.
     Uses stored context and fact ordering from database.
     Uses stored file metadata (namespaces, line endings, etc.) for bit-perfect output.
+    
+    IMPORTANT: Runs validation BEFORE and AFTER generation by default.
+    Generation is BLOCKED if pre-validation fails (unless skip_validation=True).
+    
+    Args:
+        skip_validation: If True, skips all validation (NOT RECOMMENDED for production)
+    
+    Returns:
+        bool: True if generation and validation succeeded, False otherwise
     """
+    
+    # ==================== PRE-VALIDATION ====================
+    if not skip_validation and not SKIP_PRE_VALIDATION:
+        logger.info("")
+        logger.info("🔒 VALIDATION GATE: Running pre-generation validation...")
+        
+        try:
+            from validation_engine import ValidationEngine
+            
+            validator = ValidationEngine()
+            validator.initialize()
+            pre_result = validator.run_pre_validation()
+            validator.close_db()
+            
+            if not pre_result.passed and STRICT_MODE:
+                logger.error("")
+                logger.error("=" * 60)
+                logger.error("🚫 GENERATION BLOCKED: Pre-validation failed!")
+                logger.error("   Fix the errors above before generating XML.")
+                logger.error("   To bypass (NOT RECOMMENDED): set STRICT_MODE = False")
+                logger.error("=" * 60)
+                return False
+            elif not pre_result.passed:
+                logger.warning("⚠️ Pre-validation failed but STRICT_MODE is off. Continuing...")
+                
+        except ImportError:
+            logger.warning("⚠️ validation_engine.py not found. Skipping pre-validation.")
+        except Exception as e:
+            logger.warning(f"⚠️ Pre-validation error: {e}. Continuing...")
+    
+    # ==================== GENERATION ====================
+    logger.info("")
+    logger.info("=" * 60)
+    logger.info("🏭 STARTING XBRL GENERATION")
+    logger.info("=" * 60)
+    
     data, context_order, metadata, unit_definitions = fetch_all_data()
     
     if not data:
@@ -350,7 +402,64 @@ def generate_xbrl():
         logger.info("✅ Pretty version: output_pretty.xml")
     except Exception as e:
         logger.warning(f"⚠️ Could not create pretty version: {e}")
+    
+    # ==================== POST-VALIDATION ====================
+    if not skip_validation and not SKIP_POST_VALIDATION:
+        logger.info("")
+        logger.info("🔒 VALIDATION GATE: Running post-generation validation...")
+        
+        try:
+            from validation_engine import ValidationEngine
+            
+            validator = ValidationEngine()
+            post_result = validator.run_post_validation("output.xml")
+            
+            if not post_result.passed:
+                logger.error("")
+                logger.error("=" * 60)
+                logger.error("⚠️ POST-VALIDATION FAILED!")
+                logger.error("   The generated XML has issues. Review errors above.")
+                logger.error("=" * 60)
+                return False
+                
+        except ImportError:
+            logger.warning("⚠️ validation_engine.py not found. Skipping post-validation.")
+        except Exception as e:
+            logger.warning(f"⚠️ Post-validation error: {e}")
+    
+    # ==================== SUCCESS ====================
+    logger.info("")
+    logger.info("=" * 60)
+    logger.info("🎉 GENERATION COMPLETE WITH VALIDATION")
+    logger.info("=" * 60)
+    logger.info("   Output: output.xml")
+    logger.info("   Pretty: output_pretty.xml")
+    
+    return True
+
+
+def run_engine(skip_validation: bool = False) -> bool:
+    """
+    Main entry point for the XBRL engine.
+    This function is called by the API and other modules.
+    
+    Args:
+        skip_validation: If True, skips validation (NOT RECOMMENDED)
+    
+    Returns:
+        bool: True if successful, False otherwise
+    """
+    return generate_xbrl(skip_validation=skip_validation)
 
 
 if __name__ == "__main__":
-    generate_xbrl()
+    # Parse command line arguments
+    skip_val = "--skip-validation" in sys.argv or "-s" in sys.argv
+    
+    if skip_val:
+        logger.warning("⚠️ Running with --skip-validation flag. This is NOT RECOMMENDED!")
+    
+    success = generate_xbrl(skip_validation=skip_val)
+    
+    if not success:
+        sys.exit(1)

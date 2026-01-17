@@ -1,0 +1,270 @@
+{
+  "_comment": "Tag-wise BRSR Template - Direct mapping to XBRL tags",
+  "_description": "This template shows the exact XBRL tag names for each field",
+  "_version": "1.0.0",
+
+  "metadata": {
+    "entity_cin": "L74210TG1983PLC004132",
+    "financial_year_start": "2024-04-01",
+    "financial_year_end": "2025-03-31"
+  },
+
+  "facts": [
+    {
+      "_section": "Section A - Company Details",
+      "tag": "in-capmkt:CorporateIdentityNumber",
+      "value": "L74210TG1983PLC004132",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:NameOfTheCompany",
+      "value": "Your Company Name Limited",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:DateOfIncorporation",
+      "value": "1983-03-15",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:AddressOfRegisteredOfficeOfCompany",
+      "value": "123 Main Street, City, State - 500001",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:AddressOfCorporateOfficeOfCompany",
+      "value": "456 Corporate Park, City, State - 500002",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:EmailAddressOfCompany",
+      "value": "info@company.com",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:TelephoneOfCompany",
+      "value": "+91-40-12345678",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:WebsiteOfCompany",
+      "value": "www.company.com",
+      "context": "DCYMain"
+    },
+    {
+      "tag": "in-capmkt:ReportingBoundary",
+      "value": "Standalone basis",
+      "context": "DCYMain"
+    },
+
+    {
+      "_section": "Section A - Financial Data",
+      "tag": "in-capmkt:PaidUpCapital",
+      "value": "1000000000",
+      "context": "DCYMain",
+      "unit": "INR",
+      "decimals": "0"
+    },
+    {
+      "tag": "in-capmkt:TurnoverOfCompany",
+      "value": "5000000000",
+      "context": "DCYMain",
+      "unit": "INR",
+      "decimals": "0"
+    },
+    {
+      "tag": "in-capmkt:NetWorthOfCompany",
+      "value": "2500000000",
+      "context": "DCYMain",
+      "unit": "INR",
+      "decimals": "0"
+    },
+
+    {
+      "_section": "Section A - Employees (Current Year)",
+      "tag": "in-capmkt:NumberOfMalePermanentEmployees",
+      "value": "500",
+      "context": "DCYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:NumberOfFemalePermanentEmployees",
+      "value": "150",
+      "context": "DCYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:TotalPermanentEmployees",
+      "value": "650",
+      "context": "DCYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:NumberOfMalePermanentWorkers",
+      "value": "800",
+      "context": "DCYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:NumberOfFemalePermanentWorkers",
+      "value": "200",
+      "context": "DCYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:TotalPermanentWorkers",
+      "value": "1000",
+      "context": "DCYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+
+    {
+      "_section": "Section A - Employees (Previous Year)",
+      "tag": "in-capmkt:NumberOfMalePermanentEmployees",
+      "value": "480",
+      "context": "DPYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:NumberOfFemalePermanentEmployees",
+      "value": "140",
+      "context": "DPYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:TotalPermanentEmployees",
+      "value": "620",
+      "context": "DPYMain",
+      "unit": "pure",
+      "decimals": "INF"
+    },
+
+    {
+      "_section": "Principle 6 - Water (Current Year)",
+      "tag": "in-capmkt:WaterWithdrawalByGroundwater",
+      "value": "71",
+      "context": "DCYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:WaterWithdrawalByOthers",
+      "value": "1735",
+      "context": "DCYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:TotalVolumeOfWaterWithdrawal",
+      "value": "1806",
+      "context": "DCYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:TotalVolumeOfWaterConsumption",
+      "value": "1806",
+      "context": "DCYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:WaterIntensityPerRupeeOfTurnover",
+      "value": "0.0000004",
+      "context": "DCYMain",
+      "unit": "KilolitersPerINR",
+      "decimals": "INF"
+    },
+
+    {
+      "_section": "Principle 6 - Water (Previous Year)",
+      "tag": "in-capmkt:WaterWithdrawalByGroundwater",
+      "value": "62",
+      "context": "DPYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:WaterWithdrawalByOthers",
+      "value": "1567.5",
+      "context": "DPYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+    {
+      "tag": "in-capmkt:TotalVolumeOfWaterWithdrawal",
+      "value": "1629.5",
+      "context": "DPYMain",
+      "unit": "Kiloliters",
+      "decimals": "INF"
+    },
+
+    {
+      "_section": "Principle 6 - Waste (With Dimensions)",
+      "_note": "Facts with dimensions require specific contexts",
+      "tag": "in-capmkt:AmountOfRecycled",
+      "value": "2.5",
+      "context": "D_PlasticsIncludingPackaging",
+      "unit": "Tonne",
+      "decimals": "INF",
+      "dimensions": {
+        "in-capmkt:TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis": "in-capmkt:PlasticsIncludingPackagingMember"
+      }
+    },
+    {
+      "tag": "in-capmkt:AmountOfRecycled",
+      "value": "0.5",
+      "context": "D_EWaste",
+      "unit": "Tonne",
+      "decimals": "INF",
+      "dimensions": {
+        "in-capmkt:TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis": "in-capmkt:EWasteMember"
+      }
+    }
+  ],
+
+  "contexts": {
+    "_description": "Pre-defined contexts - automatically generated based on CIN and FY",
+    "DCYMain": {
+      "type": "duration",
+      "start": "2024-04-01",
+      "end": "2025-03-31",
+      "description": "Current Year Duration"
+    },
+    "DPYMain": {
+      "type": "duration",
+      "start": "2023-04-01",
+      "end": "2024-03-31",
+      "description": "Previous Year Duration"
+    },
+    "ICYMain": {
+      "type": "instant",
+      "instant": "2025-03-31",
+      "description": "Current Year End Instant"
+    },
+    "IPYMain": {
+      "type": "instant",
+      "instant": "2024-03-31",
+      "description": "Previous Year End Instant"
+    }
+  },
+
+  "units": {
+    "INR": "iso4217:INR",
+    "pure": "xbrli:pure",
+    "Tonne": "Non-SI:t",
+    "Kiloliters": "in-capmkt-types:kl",
+    "Gigajoule": "Non-SI:GJ",
+    "KilolitersPerINR": "in-capmkt-types:kl / iso4217:INR",
+    "TonnePerINR": "Non-SI:t / iso4217:INR",
+    "GigajoulePerINR": "Non-SI:GJ / iso4217:INR"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_comment": "Minimal BRSR Input Template - Only required fields",
+  "_version": "1.0.0",
+
+  "metadata": {
+    "entity_cin": "REPLACE_WITH_YOUR_CIN",
+    "entity_name": "Your Company Name Limited",
+    "financial_year": {
+      "start_date": "2024-04-01",
+      "end_date": "2025-03-31"
+    }
+  },
+
+  "section_a_general_disclosures": {
+    "company_details": {
+      "corporate_identity_number": "REPLACE_WITH_YOUR_CIN",
+      "name_of_company": "Your Company Name Limited",
+      "date_of_incorporation": "YYYY-MM-DD",
+      "registered_office_address": "",
+      "corporate_office_address": "",
+      "email": "",
+      "telephone": "",
+      "website": "",
+      "reporting_boundary": "Standalone"
+    },
+
+    "paid_up_capital": 0,
+
+    "employees": {
+      "current_year": {
+        "permanent_employees": { "male": 0, "female": 0, "total": 0 },
+        "other_than_permanent_employees": { "male": 0, "female": 0, "total": 0 },
+        "permanent_workers": { "male": 0, "female": 0, "total": 0 },
+        "other_than_permanent_workers": { "male": 0, "female": 0, "total": 0 }
+      },
+      "previous_year": {
+        "permanent_employees": { "male": 0, "female": 0, "total": 0 },
+        "other_than_permanent_employees": { "male": 0, "female": 0, "total": 0 },
+        "permanent_workers": { "male": 0, "female": 0, "total": 0 },
+        "other_than_permanent_workers": { "male": 0, "female": 0, "total": 0 }
+      }
+    },
+
+    "csr_details": {
+      "csr_applicable": false,
+      "turnover": 0,
+      "net_worth": 0
+    }
+  }
+}

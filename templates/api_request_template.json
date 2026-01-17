@@ -1,0 +1,261 @@
+{
+  "$schema": "https://sebi.gov.in/brsr/api/v1/schema",
+  "_description": "API Request JSON for BRSR XBRL Generation",
+
+  "entity": {
+    "cin": "L74210TG1983PLC004132",
+    "name": "Your Company Name Limited"
+  },
+
+  "reporting_period": {
+    "current_year": {
+      "start": "2024-04-01",
+      "end": "2025-03-31"
+    },
+    "previous_year": {
+      "start": "2023-04-01",
+      "end": "2024-03-31"
+    }
+  },
+
+  "facts": [
+    {
+      "tag": "CorporateIdentityNumber",
+      "value": "L74210TG1983PLC004132",
+      "period": "CY"
+    },
+    {
+      "tag": "NameOfTheCompany",
+      "value": "Your Company Name Limited",
+      "period": "CY"
+    },
+    {
+      "tag": "DateOfIncorporation",
+      "value": "1983-03-15",
+      "period": "CY"
+    },
+    {
+      "tag": "AddressOfRegisteredOfficeOfCompany",
+      "value": "123 Main Street, City, State - 500001",
+      "period": "CY"
+    },
+    {
+      "tag": "AddressOfCorporateOfficeOfCompany",
+      "value": "456 Corporate Park, City, State - 500002",
+      "period": "CY"
+    },
+    {
+      "tag": "EmailAddressOfCompany",
+      "value": "info@company.com",
+      "period": "CY"
+    },
+    {
+      "tag": "TelephoneOfCompany",
+      "value": "+91-40-12345678",
+      "period": "CY"
+    },
+    {
+      "tag": "WebsiteOfCompany",
+      "value": "www.company.com",
+      "period": "CY"
+    },
+    {
+      "tag": "ReportingBoundary",
+      "value": "Standalone basis",
+      "period": "CY"
+    },
+    {
+      "tag": "PaidUpCapital",
+      "value": 1000000000,
+      "period": "CY",
+      "unit": "INR",
+      "decimals": 0
+    },
+    {
+      "tag": "TurnoverOfCompany",
+      "value": 5000000000,
+      "period": "CY",
+      "unit": "INR",
+      "decimals": 0
+    },
+    {
+      "tag": "TurnoverOfCompany",
+      "value": 4500000000,
+      "period": "PY",
+      "unit": "INR",
+      "decimals": 0
+    },
+    {
+      "tag": "NetWorthOfCompany",
+      "value": 2500000000,
+      "period": "CY",
+      "unit": "INR",
+      "decimals": 0
+    },
+    {
+      "tag": "NumberOfMalePermanentEmployees",
+      "value": 500,
+      "period": "CY"
+    },
+    {
+      "tag": "NumberOfFemalePermanentEmployees",
+      "value": 150,
+      "period": "CY"
+    },
+    {
+      "tag": "TotalPermanentEmployees",
+      "value": 650,
+      "period": "CY"
+    },
+    {
+      "tag": "NumberOfMalePermanentEmployees",
+      "value": 480,
+      "period": "PY"
+    },
+    {
+      "tag": "NumberOfFemalePermanentEmployees",
+      "value": 140,
+      "period": "PY"
+    },
+    {
+      "tag": "TotalPermanentEmployees",
+      "value": 620,
+      "period": "PY"
+    },
+    {
+      "tag": "NumberOfMalePermanentWorkers",
+      "value": 800,
+      "period": "CY"
+    },
+    {
+      "tag": "NumberOfFemalePermanentWorkers",
+      "value": 200,
+      "period": "CY"
+    },
+    {
+      "tag": "TotalPermanentWorkers",
+      "value": 1000,
+      "period": "CY"
+    },
+    {
+      "tag": "WhetherCSRIsApplicableAsPerSection135OfCompaniesAct2013",
+      "value": true,
+      "period": "CY"
+    },
+    {
+      "tag": "RevenueFromOperations",
+      "value": 4529300000,
+      "period": "CY",
+      "unit": "INR",
+      "decimals": 0
+    },
+    {
+      "tag": "RevenueFromOperations",
+      "value": 34077100000,
+      "period": "PY",
+      "unit": "INR",
+      "decimals": 0
+    },
+    {
+      "tag": "WaterWithdrawalByGroundwater",
+      "value": 71,
+      "period": "CY",
+      "unit": "Kiloliters"
+    },
+    {
+      "tag": "WaterWithdrawalByGroundwater",
+      "value": 62,
+      "period": "PY",
+      "unit": "Kiloliters"
+    },
+    {
+      "tag": "WaterWithdrawalByOthers",
+      "value": 1735,
+      "period": "CY",
+      "unit": "Kiloliters"
+    },
+    {
+      "tag": "WaterWithdrawalByOthers",
+      "value": 1567.5,
+      "period": "PY",
+      "unit": "Kiloliters"
+    },
+    {
+      "tag": "TotalVolumeOfWaterWithdrawal",
+      "value": 1806,
+      "period": "CY",
+      "unit": "Kiloliters"
+    },
+    {
+      "tag": "TotalVolumeOfWaterWithdrawal",
+      "value": 1629.5,
+      "period": "PY",
+      "unit": "Kiloliters"
+    },
+    {
+      "_comment": "Fact with dimension - waste data by category",
+      "tag": "AmountOfRecycled",
+      "value": 2.5,
+      "period": "CY",
+      "unit": "Tonne",
+      "dimension": {
+        "axis": "TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis",
+        "member": "PlasticsIncludingPackagingMember"
+      }
+    },
+    {
+      "tag": "AmountOfRecycled",
+      "value": 0.5,
+      "period": "CY",
+      "unit": "Tonne",
+      "dimension": {
+        "axis": "TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis",
+        "member": "EWasteMember"
+      }
+    },
+    {
+      "tag": "AmountOfRecycled",
+      "value": 2.0,
+      "period": "PY",
+      "unit": "Tonne",
+      "dimension": {
+        "axis": "TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis",
+        "member": "PlasticsIncludingPackagingMember"
+      }
+    },
+    {
+      "_comment": "Complaint data with stakeholder dimension",
+      "tag": "GrievancesReceivedDuringTheYear",
+      "value": 5,
+      "period": "CY",
+      "dimension": {
+        "axis": "StakeholderGroupAxis",
+        "member": "CommunitiesMember"
+      }
+    },
+    {
+      "tag": "GrievancesResolvedDuringTheYear",
+      "value": 4,
+      "period": "CY",
+      "dimension": {
+        "axis": "StakeholderGroupAxis",
+        "member": "CommunitiesMember"
+      }
+    },
+    {
+      "tag": "GrievancesPendingAtTheEndOfTheYear",
+      "value": 1,
+      "period": "CY",
+      "dimension": {
+        "axis": "StakeholderGroupAxis",
+        "member": "CommunitiesMember"
+      }
+    }
+  ],
+
+  "options": {
+    "validate": true,
+    "format": "single_line",
+    "include_comments": false
+  }
+}
