@@ -1,0 +1,31 @@
+# ============================================
+# BRSR XBRL Engine - Complete Dependencies
+# ============================================
+
+# --- Core Database & XML Processing ---
+psycopg2-binary==2.9.9
+lxml==5.1.0
+
+# --- XBRL Validation (Arelle) ---
+arelle-release==2.30.29
+
+# --- Web Framework & API ---
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+
+# --- Additional Standard Libraries (included in Python) ---
+# These are built-in, no installation needed:
+# - json
+# - os
+# - sys
+# - re
+# - datetime
+# - decimal
+# - typing
+# - dataclasses
+# - enum
+# - logging
+# - collections
+# - hashlib
+# - subprocess
