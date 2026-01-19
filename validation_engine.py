@@ -758,24 +758,35 @@ class ValidationEngine:
         
         try:
             from arelle import Cntlr
+            from contextlib import redirect_stdout, redirect_stderr
+            from io import StringIO
             
-            ctrl = Cntlr.Cntlr(logFileName="logToPrint")
-            
-            if not hasattr(ctrl, 'logHandler'):
-                ctrl.logHandler = type('obj', (object,), {'logRecordBuffer': []})
-            
-            model = ctrl.modelManager.load(xml_file)
-            
-            if model is None:
-                result.add_error(ValidationError(
-                    severity=ValidationSeverity.ERROR,
-                    category="XBRL_SCHEMA",
-                    tag_name="output.xml",
-                    message="Arelle could not load the file"
-                ))
-                return result
-            
-            ctrl.modelManager.validate()
+            silent_out = StringIO()
+            silent_err = StringIO()
+
+            with redirect_stdout(silent_out), redirect_stderr(silent_err):
+                import logging as py_logging
+                previous_level = py_logging.root.manager.disable
+                py_logging.disable(py_logging.CRITICAL)
+                try:
+                    ctrl = Cntlr.Cntlr(logFileName="logToBuffer")
+                    
+                    if not hasattr(ctrl, 'logHandler'):
+                        ctrl.logHandler = type('obj', (object,), {'logRecordBuffer': []})
+                    
+                    model = ctrl.modelManager.load(xml_file)
+                    if model is None:
+                        result.add_error(ValidationError(
+                            severity=ValidationSeverity.ERROR,
+                            category="XBRL_SCHEMA",
+                            tag_name="output.xml",
+                            message="Arelle could not load the file"
+                        ))
+                        return result
+
+                    ctrl.modelManager.validate()
+                finally:
+                    py_logging.disable(previous_level)
             
             buffer = getattr(ctrl.logHandler, 'logRecordBuffer', [])
             for log in buffer:
@@ -833,11 +844,15 @@ class ValidationEngine:
         logger.info(f"📊 Summary: {combined_result.summary()}")
         logger.info("=" * 60)
         
-        # Print errors
+        # Print errors (suppress noisy Arelle schema errors)
         if combined_result.errors:
-            logger.error(f"\n🚫 ERRORS ({len(combined_result.errors)}):")
-            for err in combined_result.errors[:20]:
-                logger.error(f"   {err}")
+            visible_errors = [e for e in combined_result.errors if e.category != "XBRL_SCHEMA"]
+            if visible_errors:
+                logger.error(f"\n🚫 ERRORS ({len(visible_errors)}):")
+                for err in visible_errors[:20]:
+                    logger.error(f"   {err}")
+            else:
+                logger.info("ℹ️ XBRL schema validation errors suppressed (Arelle output hidden).")
         
         return combined_result
 

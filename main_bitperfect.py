@@ -70,6 +70,7 @@ UNIT_DEFINITIONS = {
     'pure': '<xbrli:measure>xbrli:pure</xbrli:measure>',
     'Gigajoule': '<xbrli:measure>Non-SI:GJ</xbrli:measure>',
     'Tonne': '<xbrli:measure>Non-SI:t</xbrli:measure>',
+    'tCO2e': '<xbrli:measure>Non-SI:tCO2e</xbrli:measure>',
     'MtCO2e': '<xbrli:measure>Non-SI:MtCO2e</xbrli:measure>',
     'Kiloliters': '<xbrli:measure>in-capmkt-types:kl</xbrli:measure>',
     'KilolitersPerINR': '<xbrli:divide><xbrli:unitNumerator><xbrli:measure>in-capmkt-types:kl</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unitDenominator></xbrli:divide>',
@@ -180,9 +181,9 @@ def build_fact_xml(tag_name, value, context_id, unit=None, decimals=None, newlin
     elif unit:
         attrs += f' unitRef="{unit}"'
     
-    # Handle nil values
+    # Handle nil/empty values - use self-closing tag without xsi:nil (matches golden file)
     if value is None or value == '':
-        return f'<in-capmkt:{tag_local} {attrs} xsi:nil="true"/>'
+        return f'<in-capmkt:{tag_local} {attrs}/>'
     
     # Escape XML entities
     if isinstance(value, str):
@@ -388,7 +389,7 @@ def generate_xbrl(skip_validation: bool = False):
     output_xml = ''.join(xml_parts)
     
     # Write to file in BINARY mode to preserve line endings
-    with open('output.xml', 'wb') as f:
+    with open('output/output.xml', 'wb') as f:
         f.write(output_xml.encode('UTF-8'))
     
     logger.info("✅ XML Generated: output.xml")
@@ -397,7 +398,7 @@ def generate_xbrl(skip_validation: bool = False):
     try:
         root = etree.fromstring(output_xml.encode('UTF-8'))
         pretty_xml = etree.tostring(root, pretty_print=True, xml_declaration=True, encoding='UTF-8')
-        with open('output_pretty.xml', 'wb') as f:
+        with open('output/output_pretty.xml', 'wb') as f:
             f.write(pretty_xml)
         logger.info("✅ Pretty version: output_pretty.xml")
     except Exception as e:
@@ -412,7 +413,7 @@ def generate_xbrl(skip_validation: bool = False):
             from validation_engine import ValidationEngine
             
             validator = ValidationEngine()
-            post_result = validator.run_post_validation("output.xml")
+            post_result = validator.run_post_validation("output/output.xml")
             
             if not post_result.passed:
                 logger.error("")

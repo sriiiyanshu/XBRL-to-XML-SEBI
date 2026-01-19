@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xbrli:xbrl xmlns:in-capmkt="https://www.sebi.gov.in/xbrl/2024-04-30/in-capmkt" xmlns:in-capmkt-ent="https://www.sebi.gov.in/xbrl/BRSR/2024-04-30/in-capmkt/in-capmkt-ent" xmlns:in-capmkt-roles="https://www.sebi.gov.in/xbrl/BRSR/2024-04-30/in-capmkt-roles" xmlns:in-capmkt-types="https://www.sebi.gov.in/xbrl/2024-04-30/in-capmkt-types" xmlns:xbrldt="http://xbrl.org/2005/xbrldt" xmlns:nonnum="http://www.xbrl.org/dtr/type/non-numeric" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:net="http://www.xbrl.org/2009/role/net" xmlns:num="http://www.xbrl.org/dtr/type/numeric" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:negated="http://www.xbrl.org/2009/role/negated" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xl="http://www.xbrl.org/2003/XLink" xmlns:dtr-types="http://www.xbrl.org/dtr/type/CR/2023-12-20" xmlns:Non-SI="http://www.xbrl.org/2009/utr">
+  <link:schemaRef xlink:type="simple" xlink:href="in-capmkt-ent-2024-04-30.xsd"/>
+  <xbrli:context id="DCYMain">
+    <xbrli:entity>
+      <xbrli:identifier scheme="https://www.sebi.gov.in/in-capmkt/CorporateIdentityNumber">L40101MH2010PLC123456</xbrli:identifier>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:startDate>2023-04-01</xbrli:startDate>
+      <xbrli:endDate>2024-03-31</xbrli:endDate>
+    </xbrli:period>
+  </xbrli:context>
+  <xbrli:context id="ICYMain">
+    <xbrli:entity>
+      <xbrli:identifier scheme="https://www.sebi.gov.in/in-capmkt/CorporateIdentityNumber">L40101MH2010PLC123456</xbrli:identifier>
+    </xbrli:entity>
+    <xbrli:period>
+      <xbrli:instant>2024-03-31</xbrli:instant>
+    </xbrli:period>
+  </xbrli:context>
+  <in-capmkt:CorporateIdentityNumber contextRef="DCYMain">L40101MH2010PLC123456</in-capmkt:CorporateIdentityNumber>
+  <in-capmkt:NameOfTheCompany contextRef="ICYMain">Green Energy Solutions Limited</in-capmkt:NameOfTheCompany>
+  <in-capmkt:DateOfStartOfFinancialYear contextRef="DCYMain">2023-04-01</in-capmkt:DateOfStartOfFinancialYear>
+  <in-capmkt:DateOfEndOfFinancialYear contextRef="DCYMain">2024-03-31</in-capmkt:DateOfEndOfFinancialYear>
+</xbrli:xbrl>

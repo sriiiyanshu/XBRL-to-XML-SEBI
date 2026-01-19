@@ -1,16 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://sebi.gov.in/brsr/api/v1/request-schema",
-  "title": "BRSR XBRL API Request Schema",
-  "description": "Schema for API requests to generate BRSR XBRL documents",
+  "$id": "https://sebi.gov.in/brsr/api/v2/request-schema",
+  "title": "BRSR XBRL API Request Schema (Direct JSON)",
+  "description": "Schema for API requests to generate BRSR XBRL documents without xml_importer.py",
   "type": "object",
-  "required": ["entity", "reporting_period", "facts"],
+  "required": ["facts"],
 
   "properties": {
     "entity": {
       "type": "object",
       "description": "Company identification",
-      "required": ["cin", "name"],
       "properties": {
         "cin": {
           "type": "string",
@@ -25,17 +24,27 @@
       }
     },
 
+    "metadata": {
+      "type": "object",
+      "description": "Alternate metadata block (preferred)",
+      "properties": {
+        "entity_cin": { "type": "string" },
+        "entity_name": { "type": "string" },
+        "financial_year": { "$ref": "#/definitions/period_range" },
+        "previous_year": { "$ref": "#/definitions/period_range" }
+      }
+    },
+
     "reporting_period": {
       "type": "object",
       "description": "Financial year dates",
-      "required": ["current_year"],
       "properties": {
-        "current_year": {
-          "$ref": "#/definitions/period"
-        },
-        "previous_year": {
-          "$ref": "#/definitions/period"
-        }
+        "current_year": { "$ref": "#/definitions/period" },
+        "previous_year": { "$ref": "#/definitions/period" },
+        "start_date": { "type": "string", "format": "date" },
+        "end_date": { "type": "string", "format": "date" },
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" }
       }
     },
 
@@ -57,24 +66,16 @@
           "default": true,
           "description": "Run validation before generation"
         },
-        "format": {
-          "type": "string",
-          "enum": ["single_line", "pretty"],
-          "default": "single_line",
-          "description": "Output format"
-        },
-        "include_comments": {
+        "replace_existing": {
           "type": "boolean",
-          "default": false,
-          "description": "Include XML comments"
+          "default": true,
+          "description": "Replace existing DB data before loading"
         },
-        "sections": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": ["section_a", "section_b", "principle_1", "principle_2", "principle_3", "principle_4", "principle_5", "principle_6", "principle_7", "principle_8", "principle_9", "full"]
-          },
-          "description": "Generate only specific sections"
+        "line_ending": {
+          "type": "string",
+          "enum": ["LF", "CRLF"],
+          "default": "LF",
+          "description": "Line ending style for output XML"
         }
       }
     }
@@ -85,67 +86,60 @@
       "type": "object",
       "required": ["start", "end"],
       "properties": {
-        "start": {
-          "type": "string",
-          "format": "date",
-          "description": "Period start date (YYYY-MM-DD)"
-        },
-        "end": {
-          "type": "string",
-          "format": "date",
-          "description": "Period end date (YYYY-MM-DD)"
-        }
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" }
+      }
+    },
+
+    "period_range": {
+      "type": "object",
+      "required": ["start_date", "end_date"],
+      "properties": {
+        "start_date": { "type": "string", "format": "date" },
+        "end_date": { "type": "string", "format": "date" }
       }
     },
 
     "fact": {
       "type": "object",
-      "required": ["tag", "value", "period"],
+      "required": ["tag", "value"],
       "properties": {
         "tag": {
           "type": "string",
-          "description": "XBRL tag name (without namespace prefix)",
-          "examples": ["CorporateIdentityNumber", "NameOfTheCompany", "PaidUpCapital"]
+          "description": "XBRL tag name (with or without in-capmkt prefix)"
+        },
+        "tag_name": {
+          "type": "string",
+          "description": "Alias for tag"
         },
         "value": {
-          "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }, { "type": "null" }],
-          "description": "Fact value"
+          "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }, { "type": "null" }]
         },
         "period": {
           "type": "string",
-          "enum": ["CY", "PY", "CY_INSTANT", "PY_INSTANT"],
-          "description": "CY=Current Year Duration, PY=Previous Year Duration, CY_INSTANT=Current Year End, PY_INSTANT=Previous Year End"
+          "enum": ["CY", "PY", "CY_INSTANT", "PY_INSTANT", "INSTANT"],
+          "description": "CY/PY for duration; *_INSTANT for instant facts"
         },
         "unit": {
           "type": "string",
-          "enum": ["INR", "pure", "Tonne", "Kiloliters", "Gigajoule", "MtCO2e", "KilolitersPerINR", "TonnePerINR", "GigajoulePerINR", "MtCO2ePerINR", "mgPerNm3"],
-          "description": "Unit of measurement (required for numeric facts)"
+          "enum": ["INR", "pure", "Tonne", "Kiloliters", "Gigajoule", "MtCO2e", "KilolitersPerINR", "TonnePerINR", "GigajoulePerINR", "MtCO2ePerINR", "mgPerNm3"]
         },
         "decimals": {
-          "oneOf": [{ "type": "integer" }, { "type": "string", "enum": ["INF"] }],
-          "description": "Decimal precision (0 for currency, INF for ratios)"
+          "oneOf": [{ "type": "integer" }, { "type": "string", "enum": ["INF"] }]
         },
-        "dimension": {
-          "$ref": "#/definitions/dimension"
-        }
+        "dimensions": { "type": "object" },
+        "dimension": { "$ref": "#/definitions/dimension" },
+        "context": { "type": "string" },
+        "context_id": { "type": "string" }
       }
     },
 
     "dimension": {
       "type": "object",
-      "description": "Dimensional qualifier for the fact",
       "required": ["axis", "member"],
       "properties": {
-        "axis": {
-          "type": "string",
-          "description": "Dimension axis name",
-          "examples": ["StakeholderGroupAxis", "TheProductsAndPackagingReclaimedAtEndOfLifeOfProductsAxis"]
-        },
-        "member": {
-          "type": "string",
-          "description": "Dimension member value",
-          "examples": ["CommunitiesMember", "PlasticsIncludingPackagingMember", "EWasteMember"]
-        }
+        "axis": { "type": "string" },
+        "member": { "type": "string" }
       }
     }
   }
