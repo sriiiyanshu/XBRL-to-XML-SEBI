@@ -279,6 +279,22 @@ def _validate_tags(cur, tag_names: List[str]):
         raise HTTPException(status_code=400, detail=f"Invalid tags not found in taxonomy: {missing}")
 
 
+def _require_full_dataset(cur, tag_names: List[str]):
+    cur.execute("SELECT tag_name FROM taxonomy_map")
+    required_tags = {row[0] for row in cur.fetchall()}
+    provided_tags = set(tag_names)
+
+    missing_tags = sorted(required_tags - provided_tags)
+    if missing_tags:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Incomplete payload: full BRSR dataset required. "
+                f"Missing {len(missing_tags)} tags from taxonomy."
+            )
+        )
+
+
 def _seed_default_entity_facts(facts: List[FactInput], cin: str, name: Optional[str],
                                current_start: str, current_end: str,
                                previous_start: Optional[str], previous_end: Optional[str]) -> List[FactInput]:
@@ -532,6 +548,7 @@ def generate_xml_direct(request: GenerateXMLRequest):
         # Validate tags before inserting
         tag_names = [_normalize_tag(f.tag or f.tag_name) for f in normalized_facts]
         _validate_tags(cur, tag_names)
+        _require_full_dataset(cur, tag_names)
 
         context_map = {}
         context_order = []
@@ -665,4 +682,4 @@ def generate_xml_direct(request: GenerateXMLRequest):
 if __name__ == "__main__":
     import uvicorn
     # Run on 0.0.0.0 to be accessible on your local network/frontend
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8001)
