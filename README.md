@@ -1,32 +1,134 @@
-# SEBI BRSR XML Generator
+# SEBI BRSR XBRL Engine (Bit-Perfect XML Generator)
 
-This is a vibe coded project that deals with making .xml files that are accepted by SEBI to generate their BRSR reports ([report](https://www.sebi.gov.in/sebi_data/commondocs/may-2021/Business%20responsibility%20and%20sustainability%20reporting%20by%20listed%20entitiesAnnexure1_p.PDF)) for the companies.
+Generate SEBI-compliant BRSR XBRL instance documents **without Excel**. This engine loads the official taxonomy, validates data before and after generation, and produces XML that matches the SEBI Excel utility output byte-for-byte.
 
-Generally, it is done using MS Excel Spreadsheet which is provided by SEBI. ([download](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/BUSINESS_RESPONSIBILITY_SUSTAINABILITY_REPORTING%20%282%29.xlsm))
+## What this project does
 
-Doing this can be a tedious and slow task especially if done in scale.
+- Imports XBRL files into PostgreSQL for structured storage.
+- Loads SEBI taxonomy definitions into a tag dictionary.
+- Runs **pre-validation** (type, required fields, calculations, dimensions).
+- Generates **bit-perfect** XBRL output from the database.
+- Runs **post-validation** (schema + well‑formedness).
+- Exposes a FastAPI interface to generate XBRL directly from JSON.
 
-To do this in a large scale, we will need to bypass MS Excel while also keeping in mind the rules or taxonomy SEBI provides that should be strictly ne adhered to. ([reference](https://www.nseindia.com/static/companies-listing/xbrl-information)).
+## Why this instead of Excel (scale vs. spreadsheet)
 
-## PHASE 1 Building the Application
+Excel utilities are great for single-company, manual submissions, but they are not designed for high‑volume or automated pipelines. This engine enables:
 
-1. Getting the taxonomy for xbrl. ([download](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/Taxonomy_BUSINESS_RESPONSIBILITY_SUSTAINABILITY_REPORTING.zip))
+- **Automation:** API- or batch-driven generation, suitable for scheduled or CI/CD workflows.
+- **Consistency:** Validation gates prevent bad filings from being generated.
+- **Auditability:** Data stored in PostgreSQL with deterministic output.
+- **Speed:** Avoids manual Excel macros and repeated copy/paste across entities.
+- **Scalability:** Run multiple companies/periods as separate DB jobs or API requests.
 
-2. Loading the schema and fields required for generating xbrl into the database.
+## How it works (pipeline)
 
-3. Getting an already existing xbrl file from [NSE](https://www.nseindia.com/companies-listing/corporate-filings-bussiness-sustainabilitiy-reports).
+1. **Load taxonomy** into the database (tag dictionary).
+2. **Import data** from an existing XBRL file or via JSON API.
+3. **Pre-validate** data against taxonomy rules.
+4. **Generate** XBRL instance (bit‑perfect XML).
+5. **Post-validate** XML against schema.
 
-4. Extracting data from the Golden Sample into database, that would be used to verify if the application really works.
+## Quick start
 
-5. Validating the extracted data with various taxonomy rules such as pattern matching, math, formatting etc.
+### Prerequisites
 
-6. Generating the output xml file
+- Python 3.10+
+- PostgreSQL 12+
+- SEBI taxonomy files (download from NSE and unzip into `Taxonomy_BUSINESS_RESPONSIBILITY_SUSTAINABILITY_REPORTING/`)
 
-7. Validating the xml file for any formatting issues.
+### Install dependencies
 
-8. Comparing it with the Golden Sample for quality.
+```bash
+pip install -r requirements.txt
+```
 
-**This was tested upon vaious reports for it's output quality**
+### Create database schema
 
+```bash
+createdb XBRL_XML
+psql -d XBRL_XML -f postgres.sql
+```
 
+### Configure database credentials
 
+Update `DB_CONFIG` in these files to match your environment:
+
+- `schema_loader.py`
+- `xml_importer.py`
+- `main_bitperfect.py`
+- `validation_engine.py`
+- `api.py`
+
+### Load taxonomy
+
+```bash
+python schema_loader.py
+```
+
+### Import an existing XBRL file (optional but recommended)
+
+Set `INPUT_XML_PATH` in `xml_importer.py`, then run:
+
+```bash
+python xml_importer.py
+```
+
+### Generate XML
+
+```bash
+python main_bitperfect.py
+# Use --skip-validation only for debugging
+# python main_bitperfect.py --skip-validation
+```
+
+Outputs:
+
+- `output.xml`
+- `output_pretty.xml`
+
+### Run the API (optional)
+
+```bash
+uvicorn api:app --reload
+```
+
+Direct JSON generation endpoint:
+
+- `POST /api/generate-xml`
+
+Use templates in `templates/` such as:
+
+- `api_request_schema.json`
+- `api_full_template.json`
+
+## Scaling usage
+
+For high-volume BRSR generation, use one of the following patterns:
+
+- **Batch jobs:** Load multiple entities into the database and run `main_bitperfect.py` per entity/period.
+- **API-driven:** Send JSON payloads via `/api/generate-xml` from your backend or ETL pipeline.
+- **Parallel processing:** Run multiple isolated databases or schema namespaces to avoid lock contention.
+- **Audit & compliance:** Store both input facts and generated XML for traceability.
+
+This removes Excel from the critical path and makes reporting suitable for multi‑entity, multi‑period operations.
+
+## Project map
+
+- `schema_loader.py` — Load taxonomy tags into DB
+- `xml_importer.py` — Import XBRL into DB (preserves order)
+- `validation_engine.py` — Pre & post validation
+- `main_bitperfect.py` — Bit‑perfect XML generator
+- `api.py` — FastAPI endpoints for generation & validation
+- `postgres.sql` — Database schema
+- `Taxonomy_BUSINESS_RESPONSIBILITY_SUSTAINABILITY_REPORTING/` — Taxonomy files
+- `templates/` — JSON request templates and tag lists
+
+## Documentation
+
+- `docs/README.md` — Full technical documentation
+- `docs/QUICKSTART.md` — Detailed setup guide
+
+---
+
+If you need help integrating this into a larger workflow (queues, job runners, multi-tenant DBs), open an issue with your target scale and deployment environment.
